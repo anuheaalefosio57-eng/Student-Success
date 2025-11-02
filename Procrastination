@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procrastination Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f8ff;
+        text-align: center;
+        padding: 20px;
+    }
+    #gameArea {
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 20px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0px 0px 10px #aaa;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+        border: none;
+        background-color: #1e90ff;
+        color: white;
+    }
+    button:hover {
+        background-color: #104e8b;
+    }
+    .status {
+        font-weight: bold;
+        margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+<div id="gameArea">
+    <h1>Procrastination Challenge</h1>
+    <p>You are a college student trying to manage your assignments and exams. Make wise choices to succeed!</p>
+    
+    <div class="status">
+        <p>Time Remaining: <span id="time">10</span> days</p>
+        <p>Stress Level: <span id="stress">0</span></p>
+        <p>Grades: <span id="grades">100</span></p>
+    </div>
+    
+    <div id="choices">
+        <button onclick="studyNow()">Study Now</button>
+        <button onclick="procrastinate()">Procrastinate</button>
+        <button onclick="party()">Party</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let time = 10; // days until exam
+let stress = 0;
+let grades = 100;
+
+function updateStatus() {
+    document.getElementById('time').textContent = time;
+    document.getElementById('stress').textContent = stress;
+    document.getElementById('grades').textContent = grades;
+}
+
+function studyNow() {
+    time -= 1;
+    stress += 1;
+    grades += 5;
+    document.getElementById('message').textContent = "You studied! Your grades improve but stress rises a little.";
+    checkGameOver();
+    updateStatus();
+}
+
+function procrastinate() {
+    time -= 1;
+    stress += 3;
+    grades -= 10;
+    document.getElementById('message').textContent = "You procrastinated! Time is running out and grades drop.";
+    checkGameOver();
+    updateStatus();
+}
+
+function party() {
+    time -= 1;
+    stress -= 2;
+    grades -= 15;
+    document.getElementById('message').textContent = "You partied! Stress decreases but grades suffer a lot.";
+    checkGameOver();
+    updateStatus();
+}
+
+function checkGameOver() {
+    if (time <= 0) {
+        document.getElementById('choices').style.display = 'none';
+        if (grades >= 90) {
+            document.getElementById('message').textContent = "You managed your time well and aced your exams! Success!";
+        } else if (grades >= 60) {
+            document.getElementById('message').textContent = "You barely passed your exams. Procrastination affected your performance.";
+        } else {
+            document.getElementById('message').textContent = "You failed your exams due to procrastination. College success needs time management!";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
